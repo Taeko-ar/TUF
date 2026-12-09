@@ -665,6 +665,9 @@ function ns.list(parent, rowH, init, draw, template)
       local row = box.rows[i]
       if not row then
         row = CreateFrame("Button", nil, box, template)
+        -- Secure rows act on the mouse release (they register Up clicks); nil would follow the
+        -- ActionButtonUseKeyDown CVar and, when it's on, ignore every release
+        if template then row:SetAttribute("useOnKeyDown", false) end
         row:SetHighlightTexture("Interface\\Buttons\\WHITE8x8")
         row:GetHighlightTexture():SetVertexColor(1, 1, 1, 0.06)
         init(row)
