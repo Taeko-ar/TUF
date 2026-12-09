@@ -4,7 +4,9 @@
 !/.github/
 !/LICENSE
 !/TUF/
+!/img/
 
 .claude/
 *.md
+!/README.md
 *.zip
