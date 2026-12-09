@@ -1,0 +1,94 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - 'release'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: release
+          fetch-depth: 0
+
+      - name: Check Lua syntax
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1
+          for f in TUF/*.lua; do luac5.1 -p "$f"; done
+
+      - name: Compute next version
+        id: next_version
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          BUMP_TYPE="patch"
+          if [[ "$COMMIT_MSG" == *"#major"* ]]; then BUMP_TYPE="major"; fi
+          if [[ "$COMMIT_MSG" == *"#minor"* ]]; then BUMP_TYPE="minor"; fi
+
+          CURRENT=$(sed -n 's/^## Version:[[:space:]]*\([0-9.]*\).*/\1/p' TUF/TUF.toc)
+          IFS=. read -r MAJOR MINOR PATCH <<< "$CURRENT"
+          MAJOR=${MAJOR:-0}; MINOR=${MINOR:-0}; PATCH=${PATCH:-0}
+          case "$BUMP_TYPE" in
+            major) VERSION="$((MAJOR + 1)).0.0" ;;
+            minor) VERSION="$MAJOR.$((MINOR + 1)).0" ;;
+            patch) VERSION="$MAJOR.$MINOR.$((PATCH + 1))" ;;
+          esac
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Bump $BUMP_TYPE: $CURRENT -> $VERSION"
+
+      - name: Build zip
+        env:
+          VERSION: ${{ steps.next_version.outputs.version }}
+        run: |
+          sed -i "s/^## Version:.*/## Version: $VERSION/" TUF/TUF.toc
+          mkdir release-assets
+          zip -qr "release-assets/TUF-v$VERSION.zip" TUF -x 'TUF/.claude/*'
+
+      - name: Commit and push version bump
+        env:
+          VERSION: ${{ steps.next_version.outputs.version }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add TUF/TUF.toc
+          git commit -m "Chore: bump version to $VERSION" || echo "No changes to commit"
+
+          git push origin HEAD:release || echo "No changes to push to release"
+          git push origin HEAD:main || echo "No changes to push to main"
+
+      - name: Publish release with checksums
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: v${{ steps.next_version.outputs.version }}
+        run: |
+          PREV_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          RANGE=${PREV_TAG:+$PREV_TAG..}HEAD
+
+          echo "### Release Checksums" > notes.txt
+          echo "Verified file integrity checksums for this release:" >> notes.txt
+          echo "" >> notes.txt
+          echo "| File Name | SHA-256 Checksum |" >> notes.txt
+          echo "| --- | --- |" >> notes.txt
+          cd release-assets
+          for file in *; do
+            echo "| \`$file\` | \`$(sha256sum "$file" | awk '{print $1}')\` |" >> ../notes.txt
+          done
+          cd ..
+
+          echo "" >> notes.txt
+          echo "### Changes" >> notes.txt
+          git log "$RANGE" --no-merges --pretty='- %s' | grep -v '^- Chore: bump version to' >> notes.txt || true
+
+          gh release create "$TAG" release-assets/* \
+            --target "$(git rev-parse HEAD)" \
+            --title "Release $TAG" \
+            --notes-file notes.txt \
+            --repo "$GITHUB_REPOSITORY"

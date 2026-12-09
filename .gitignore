@@ -1,0 +1,10 @@
+# Only the files that ship in the release are tracked.
+/*
+!/.gitignore
+!/.github/
+!/LICENSE
+!/TUF/
+
+.claude/
+*.md
+*.zip
