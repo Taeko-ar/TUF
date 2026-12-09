@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: TUF
 ## Notes: Dark character window: gear with item levels, enchants and quality borders, full stats, equipment sets, pets and mounts, reputation, skills, currency, PvP rank, statistics, inspect, a guild roster, and a professions / crafting window with AH prices. Opens on C. /tuf
-## Version: 3.0.1
+## Version: 3.0.2
 ## Author: Taeko
 ## OptionalDeps: Auctionator, AHFlip, Bagnon
 ## SavedVariables: TUFDB
