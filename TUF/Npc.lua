@@ -161,8 +161,25 @@ end
 local function skinOn() return ns.npcOn("npc.skin") end
 local function buttonsOn() return skinOn() and ns.opt("npc.buttons") end
 
+-- While the module is on, gossip, quest and merchant sit on the TUF windows' layer (option "strata") and come to
+-- the front when clicked, like ours; off: Blizzard's layer back.
+local blizzLayer = {}
+local function layer()
+  for _, f in ipairs({ GossipFrame, QuestFrame, MerchantFrame }) do
+    if not blizzLayer[f] then blizzLayer[f] = { f:GetFrameStrata(), f:IsToplevel() } end
+    if ns.opt("npc.on") then
+      f:SetFrameStrata(ns.opt("strata"))
+      f:SetToplevel(true)
+    else
+      f:SetFrameStrata(blizzLayer[f][1])
+      f:SetToplevel(blizzLayer[f][2])
+    end
+  end
+end
+
 -- Live on/off from the settings window, for the windows open now (the others follow on their next show).
 local function applyLook()
+  layer()
   contrast()
   unskin()
   for _, f in ipairs({ GossipFrame, QuestFrame, MerchantFrame }) do

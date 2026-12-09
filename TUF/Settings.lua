@@ -18,9 +18,11 @@ local ROW_H = 30
 local f = CreateFrame("Frame", "TUFSettingsFrame", UIParent, "BackdropTemplate")
 f:SetSize(W, H)
 f:SetPoint("CENTER")
-f:SetFrameStrata("DIALOG")
+f:SetFrameStrata("HIGH")
 f:SetToplevel(true)
 f:Hide()
+-- Same layer as the other TUF windows, so a click brings whichever is clicked to the front
+f:HookScript("OnShow", function() f:SetFrameStrata(ns.opt("strata")) end)
 ns.flat(f, "window", 0.97)
 ns.movable(f, "settings")
 tinsert(UISpecialFrames, "TUFSettingsFrame")

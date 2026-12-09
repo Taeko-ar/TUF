@@ -19,12 +19,14 @@ local function register()
         bg.close:SetPoint("TOPRIGHT", -8, -8) -- same row as Bagnon's options button (TOPRIGHT -32, -8, 20 px)
       end
       bg.close:Show()
+      frame:SetToplevel(true) -- a click brings it in front of the other windows on its layer (Bagnon's strata option)
       frame.CloseButton:SetAlpha(0)
       frame.CloseButton:EnableMouse(false)
     end,
     reset = function(bg)
       local frame = bg:GetParent()
       bg.close:Hide()
+      frame:SetToplevel(false)
       frame.CloseButton:SetAlpha(1)
       frame.CloseButton:EnableMouse(true)
     end,

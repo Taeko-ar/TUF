@@ -95,7 +95,7 @@ local function showMap(on)
   if on then
     mapWin:Show()
     TaxiFrame:SetParent(clip)
-    TaxiFrame:SetFrameStrata("HIGH")
+    TaxiFrame:SetFrameStrata(ns.opt("strata")) -- the layer of its TUF window
     TaxiFrame:SetFrameLevel(mapWin:GetFrameLevel() + 2)
     placeMap()
   elseif TaxiFrame:GetParent() == clip then
