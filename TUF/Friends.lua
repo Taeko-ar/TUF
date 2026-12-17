@@ -7,6 +7,7 @@
 -- (friendSeen), watched friends with login / logout / level / zone alerts (friendWatch), and alt sync: each
 -- character's friend and ignore lists are saved (friendLists["Name-Realm"]); at login the ones your other
 -- characters on this realm have and this one lacks are offered in one question. friendSkip: names never offered.
+-- friendRemoved: friends you removed on one character, offered for removal on the others.
 
 local _, ns = ...
 local L = ns.L
@@ -272,6 +273,7 @@ local function friendMenu(row, fr)
     ns.confirm(L["Remove %s from your friends?\nYour other characters won't be offered %s again."]:format(fr.name, fr.name),
       function()
         db("friendSkip")[lower(fr.name)] = true
+        db("friendRemoved")[lower(fr.name)] = true
         C_FriendList.RemoveFriend(fr.name)
       end, { accept = REMOVE or "Remove" })
   end)
@@ -672,11 +674,11 @@ end
 
 local function onFriendList()
   local list = friends()
-  local saved = { friends = {}, ignores = {} }
+  local saved = { friends = {}, ignores = {}, v = 2 } -- v 2: character friends only (v 1 also saved Battle.net ones)
   local seen, watch, now = db("friendSeen"), db("friendWatch"), {}
   for _, fr in ipairs(list) do
     local key = lower(fr.name)
-    saved.friends[fr.name] = fr.notes or ""
+    if fr.char then saved.friends[fr.name] = fr.notes or "" end
     if fr.online then seen[key] = { t = time(), area = fr.area } end
     now[key] = { online = fr.online, level = fr.level, area = fr.area }
     local was = last and last[key]
@@ -715,7 +717,7 @@ local function missing()
   local addF, addI, seenF, seenI = {}, {}, {}, {}
   local self = lower(UnitName("player"))
   for key, list in pairs(db("friendLists")) do
-    if key ~= me() and key:sub(-#realm - 1) == "-" .. realm then
+    if key ~= me() and key:sub(-#realm - 1) == "-" .. realm and list.v == 2 then
       for name in pairs(list.friends or {}) do
         local k = lower(name)
         if not have[k] and not skip[k] and not seenF[k] and k ~= self and not ns.isAlt(name) then
@@ -726,7 +728,7 @@ local function missing()
       if ns.opt("friends.syncIgnore") then
         for name in pairs(list.ignores or {}) do
           local k = lower(name)
-          if not haveIg[k] and not skip["ignore:" .. k] and not seenI[k] then
+          if not haveIg[k] and not skip["ignore:" .. k] and not seenI[k] and not k:find(" ") then -- space: not a character
             seenI[k] = true
             addI[#addI + 1] = name
           end
@@ -739,11 +741,12 @@ local function missing()
   return addF, addI
 end
 
--- Friends here that you removed on another character (friendSkip): offered for removal too.
+-- Friends here that you removed on another character: offered for removal too. Not friendSkip: "never offer" only
+-- means not adding them here, and the character that has them keeps them.
 local function removed()
-  local out, skip = {}, db("friendSkip")
+  local out, gone = {}, db("friendRemoved")
   for name in pairs((db("friendLists")[me()] or {}).friends or {}) do
-    if skip[lower(name)] then out[#out + 1] = name end
+    if gone[lower(name)] then out[#out + 1] = name end
   end
   return out
 end
@@ -792,7 +795,11 @@ function ns.friendSyncMenu(owner)
 end
 
 -- Adding someone again (any way: ours, Blizzard's, /friend) takes them off the never-offer list.
-hooksecurefunc(C_FriendList, "AddFriend", function(name) if name then db("friendSkip")[lower(name)] = nil end end)
+hooksecurefunc(C_FriendList, "AddFriend", function(name)
+  if not name then return end
+  db("friendSkip")[lower(name)] = nil
+  db("friendRemoved")[lower(name)] = nil
+end)
 hooksecurefunc(C_FriendList, "AddIgnore", function(name)
   if name then db("friendSkip")["ignore:" .. lower(name)] = nil end
 end)

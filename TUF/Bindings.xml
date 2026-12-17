@@ -1,0 +1,5 @@
+<Bindings>
+	<Binding name="TUF_TOGGLE_QUESTS" category="TUF">
+		TUF_ToggleQuests()
+	</Binding>
+</Bindings>

@@ -227,6 +227,30 @@ end
 local status = ns.text(f, "GameFontHighlightSmall")
 status:SetPoint("BOTTOMLEFT", 12, 18)
 
+-- Gold on all your characters (ns.db.chars[].money, saved at login and on PLAYER_MONEY; others as of their last
+-- login). Hover lists them.
+local gold = CreateFrame("Frame", nil, f)
+gold:SetSize(200, 22)
+gold:SetPoint("TOPRIGHT", -12, -28)
+gold.text = ns.text(gold, "GameFontHighlightSmall")
+gold.text:SetPoint("RIGHT")
+gold:SetScript("OnEnter", function(self)
+  local list = {}
+  for key, c in pairs(ns.db.chars or {}) do
+    if c.money then list[#list + 1] = { key, c.money } end
+  end
+  table.sort(list, function(x, y) return x[2] > y[2] end)
+  GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+  for _, c in ipairs(list) do GameTooltip:AddDoubleLine(c[1], ns.money(c[2]), 1, 1, 1, 1, 1, 1) end
+  GameTooltip:Show()
+end)
+gold:SetScript("OnLeave", GameTooltip_Hide)
+local function updateGold()
+  local sum = 0
+  for _, c in pairs(ns.db.chars or {}) do sum = sum + (c.money or 0) end
+  gold.text:SetText(L["All characters: "] .. ns.money(sum))
+end
+
 local toBlizzard = false
 local blizz = ns.button(f, "Blizzard window", 110, 22, function()
   toBlizzard = true
@@ -934,6 +958,7 @@ refresh = function()
   openAll.text:SetText(L[collecting == "all" and "Stop" or "Open all"])
   takeGold.text:SetText(L[collecting == "gold" and "Stop" or "Gold only"])
   takeAH.text:SetText(L[collecting == "ah" and "Stop" or "Auction mail"])
+  updateGold()
 
   local all, n, total = inbox()
 
@@ -1092,7 +1117,7 @@ end
 
 local events = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_LOGIN", "ADDON_LOADED", "MAIL_INBOX_UPDATE", "MAIL_SEND_INFO_UPDATE",
-  "MAIL_SEND_SUCCESS", "MAIL_FAILED", "UPDATE_PENDING_MAIL", "BAG_UPDATE_DELAYED" }) do
+  "MAIL_SEND_SUCCESS", "MAIL_FAILED", "UPDATE_PENDING_MAIL", "BAG_UPDATE_DELAYED", "PLAYER_MONEY" }) do
   events:RegisterEvent(e)
 end
 local queued = false
@@ -1106,6 +1131,11 @@ events:SetScript("OnEvent", function(_, event)
     return
   end
   if event == "UPDATE_PENDING_MAIL" then updateIcon() return end
+  if event == "PLAYER_MONEY" then
+    ns.saveChar()
+    if f:IsShown() then updateGold() end
+    return
+  end
   if event == "MAIL_SEND_SUCCESS" then
     clearSend()
     if bulk then C_Timer.After(0.5, bulkStep) end

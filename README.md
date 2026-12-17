@@ -21,6 +21,7 @@ Every window is a module you can turn on or off in the settings. `Off` gives you
 - Gossip, quest and merchant
 - Bagnon (Same skin as the rest of the ui)
 - Cooldown alarm
+- Quest tracker
 
 ## Install
 
@@ -30,3 +31,4 @@ Extract the zip into `World of Warcraft\_forever_\Interface\AddOns`, so you get 
 
 - `C` opens the character window.
 - `/tuf` or the minimap button open the settings.
+- `/tuf quests`, a key (Keybindings > TUF) or right-click on the minimap button hide or show the quest tracker.

@@ -100,7 +100,19 @@ ns.OPTION_DEFAULTS = {
   ["taxi.height"] = 480, ["taxi.row"] = 34,
   -- bank, Bagnon
   ["bank.on"] = true, ["bank.bagnon"] = true, ["bank.window"] = true, ["bank.confirm"] = true,
-  ["bank.warband"] = true, ["bagnon.skin"] = true,
+  ["bank.warband"] = true, ["bagnon.skin"] = true, ["menu.on"] = true,
+  -- Blizzard's Options, AddOn list and Macros windows
+  ["options.on"] = true, ["options.lastPage"] = true, ["options.move"] = true, ["options.changed"] = true,
+  ["options.cvar"] = true, ["options.pages"] = true, ["options.esc"] = true,
+  ["addons.on"] = true, ["addons.profiles"] = true, ["addons.count"] = true, ["addons.metrics"] = true,
+  ["addons.tools"] = true, ["addons.only"] = true, ["addons.shift"] = true,
+  ["macros.on"] = true, ["macros.width"] = 120, ["macros.height"] = 160, ["macros.search"] = true,
+  ["macros.highlight"] = true, ["macros.tools"] = true, ["macros.counts"] = true, ["macros.unsaved"] = true,
+  ["macros.iconSearch"] = true,
+  -- quest tracker
+  ["quests.on"] = true, ["quests.alpha"] = 0.6, ["quests.handle"] = true, ["quests.hideCombat"] = false,
+  ["quests.hideInstance"] = false, ["quests.hidePvP"] = false, ["quests.count"] = true, ["quests.progress"] = true,
+  ["quests.tooltip"] = true, ["quests.menu"] = true, ["quests.done"] = true,
   -- profession cooldown alarm
   cdAlarm = true, cdInterval = 5, ["cd.salt"] = true, ["cd.mooncloth"] = true, ["cd.transmute"] = true,
   ["cd.sound"] = true, ["cd.soundKit"] = "RAID_WARNING", ["cd.channel"] = "Master", ["cd.size"] = 36,
@@ -130,14 +142,14 @@ function ns.npcSet(name)
 end
 
 -- Your characters (every one logged in since this was added): ns.db.chars["Name-Realm"] = {name, surname, realm,
--- class, level, seen}. Mail (alts' mail is storage, send menu) and friends use it.
+-- class, level, seen, money}. Mail (alts' mail is storage, send menu, gold total) and friends use it.
 function ns.saveChar()
   local name, surname = UnitName("player")
   local realm = GetRealmName()
   if not name or name == UNKNOWNOBJECT or not realm then return end
   ns.db.chars = ns.db.chars or {}
   ns.db.chars[name .. "-" .. realm] = { name = name, surname = surname ~= "" and surname or nil, realm = realm,
-    class = select(2, UnitClass("player")), level = UnitLevel("player"), seen = time() }
+    class = select(2, UnitClass("player")), level = UnitLevel("player"), seen = time(), money = GetMoney() }
 end
 
 -- Big line of text near the top of the screen (mail expiry, friend alerts). Click hides it; gone after secs
@@ -1121,6 +1133,8 @@ SlashCmdList.TUF = function(msg)
   msg = strtrim(msg or ""):lower()
   if msg == "" or msg == "settings" then
     ns.openSettings()
+  elseif msg == "quests" then
+    ns.toggleQuests()
   elseif msg == "test" then
     ns.testCooldownAlarm()
   elseif msg == "cd" or msg:find("^cd ") then

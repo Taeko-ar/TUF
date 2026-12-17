@@ -84,8 +84,8 @@ local ES = {
   ["Reset all positions"] = "Restablecer todas las posiciones",
   ["Every window back to its default spot."] = "Todas las ventanas vuelven a su sitio predeterminado.",
   ["Minimap button"] = "Botón del minimapa",
-  ["Click: open or close this window. Drag: move it around the minimap."] =
-    "Clic: abre o cierra esta ventana. Arrastrar: lo mueve alrededor del minimapa.",
+  ["Click: open or close this window. Right-click: hide or show the quest tracker. Drag: move it around the minimap."] =
+    "Clic: abre o cierra esta ventana. Clic derecho: oculta o muestra el seguimiento de misiones. Arrastrar: lo mueve alrededor del minimapa.",
   ["Settings button (opens this window)"] = "Botón Ajustes (abre esta ventana)",
   ["Settings window"] = "Ventana de ajustes",
   ["Settings"] = "Ajustes",
@@ -383,6 +383,183 @@ local ES = {
   ["equipped"] = "equipado",
   ["can't change gear sets in combat."] = "no se pueden cambiar conjuntos en combate.",
 
+  -- Game menu -------------------------------------------------------------------------------------------------------
+  ["Game menu"] = "Menú del juego",
+  ["The Esc menu in the TUF look. Edit at its top right hides buttons you don't use."] =
+    "El menú de Esc con el aspecto de TUF. Editar, arriba a la derecha, oculta los botones que no usas.",
+  ["Flat look and hidden buttons. Off: Blizzard's menu, every button shown."] =
+    "Aspecto plano y botones ocultos. Desactivado: el menú de Blizzard, con todos los botones.",
+  ["Show all hidden menu buttons"] = "Mostrar todos los botones ocultos del menú",
+  ["For all characters."] = "Para todos los personajes.",
+  ["Click to hide or show"] = "Clic para ocultar o mostrar",
+  ["Shown"] = "Visible",
+  ["Hidden"] = "Oculto",
+  ["Hidden: click to show"] = "Oculto: clic para mostrar",
+
+  -- Options window ------------------------------------------------------------------------------------------------
+  ["Options window"] = "Ventana de opciones",
+  ["Blizzard's Options window (Esc > Options) in the TUF look, with extras."] =
+    "La ventana de opciones de Blizzard (Esc > Opciones) con el aspecto de TUF, con extras.",
+  ["Flat look for the window, the page list and every row's control. The menus that dropdowns open stay Blizzard's."] =
+    "Aspecto plano para la ventana, la lista de páginas y el control de cada fila. Los menús que abren los desplegables siguen siendo los de Blizzard.",
+  ["Reopen on the last page"] = "Reabrir en la última página",
+  ["An addon that opens its own page still goes there."] = "Un addon que abre su propia página sigue yendo a ella.",
+  ["Move and resize"] = "Mover y cambiar tamaño",
+  ["Drag the title bar; drag the bottom right corner to resize. Spot and size are saved."] =
+    "Arrastra la barra de título; arrastra la esquina inferior derecha para cambiar el tamaño. Se guardan la posición y el tamaño.",
+  ["Mark settings changed from their default"] = "Marcar ajustes cambiados respecto al valor predeterminado",
+  ["A bar left of their name, and a Changed button next to the search box that lists every one of them."] =
+    "Una barra a la izquierda de su nombre y un botón Cambiados junto a la búsqueda que los lista todos.",
+  ["CVar name in tooltips"] = "Nombre de la CVar en los tooltips",
+  ["For /console and macros. Only settings stored in a CVar have one."] =
+    "Para /console y macros. Solo lo tienen los ajustes guardados en una CVar.",
+  ["Search finds pages by name"] = "La búsqueda encuentra páginas por nombre",
+  ["Also addon pages that have no searchable rows."] = "También páginas de addons sin filas buscables.",
+  ["Esc clears the search box"] = "Esc vacía la búsqueda",
+  ["Blizzard only takes the focus away; a second Esc closes the window."] =
+    "Blizzard solo quita el foco; un segundo Esc cierra la ventana.",
+  ["Back to the middle, at its normal size."] = "De vuelta al centro, con su tamaño normal.",
+  ["Changed"] = "Cambiados",
+  ["Changed from default"] = "Cambiados respecto al predeterminado",
+  ["Every setting that differs from its default. Click again to go back."] =
+    "Todos los ajustes distintos de su valor predeterminado. Clic otra vez para volver.",
+  ["Nothing differs from its default."] = "Nada difiere de su valor predeterminado.",
+  ["Pages"] = "Páginas",
+
+  -- AddOn list ----------------------------------------------------------------------------------------------------
+  ["AddOn list"] = "Lista de addons",
+  ["Blizzard's AddOn list (Esc > AddOns) in the TUF look, with extras."] =
+    "La lista de addons de Blizzard (Esc > Addons) con el aspecto de TUF, con extras.",
+  ["Flat look for the window, its rows and buttons."] = "Aspecto plano para la ventana, sus filas y botones.",
+  ["A Profiles button: save the enabled addons as a named set, load it back. Loading changes the list like your own clicks: Okay saves it, Cancel throws it away."] =
+    "Un botón Perfiles: guarda los addons activados como un conjunto con nombre y vuelve a cargarlo. Cargar cambia la lista como tus propios clics: Aceptar lo guarda, Cancelar lo descarta.",
+  ["Save the enabled addons as a named set and load it back. Loading changes the list like your own clicks: Okay saves it, Cancel throws it away."] =
+    "Guarda los addons activados como un conjunto con nombre y vuelve a cargarlo. Cargar cambia la lista como tus propios clics: Aceptar lo guarda, Cancelar lo descarta.",
+  ["Count of changes"] = "Número de cambios",
+  ["How many addons you turned on or off since the window opened."] =
+    "Cuántos addons activaste o desactivaste desde que se abrió la ventana.",
+  ["CPU and memory on each row"] = "CPU y memoria en cada fila",
+  ["For loaded addons. CPU is the session average, as in Blizzard's tooltip."] =
+    "Para addons cargados. La CPU es el promedio de la sesión, como en el tooltip de Blizzard.",
+  ["Sort, filter and collapse bar"] = "Barra para ordenar, filtrar y contraer",
+  ["Sort by CPU or memory, show enabled addons only, collapse or expand every category."] =
+    "Ordena por CPU o memoria, muestra solo los addons activados, contrae o expande todas las categorías.",
+  ["Right-click: Enable only this"] = "Clic derecho: Activar solo este",
+  ["Every other addon off, except what this one needs."] = "Todos los demás addons desactivados, salvo los que este necesita.",
+  ["Shift-click: every character"] = "Mayús+clic: todos los personajes",
+  ["While the list shows this character, a shift-click on a checkbox turns that addon on or off for all your characters."] =
+    "Mientras la lista muestra este personaje, Mayús+clic en una casilla activa o desactiva ese addon para todos tus personajes.",
+  ["AddOn profile saved: %s"] = "Perfil de addons guardado: %s",
+  ["Save the enabled addons as profile:"] = "Guardar los addons activados como el perfil:",
+  ["Replace the profile \"%s\"?"] = "¿Reemplazar el perfil \"%s\"?",
+  ["Load"] = "Cargar",
+  ["Save the list as a profile..."] = "Guardar la lista como perfil...",
+  ["Delete %s"] = "Borrar %s",
+  ["Delete the AddOn profile \"%s\"?"] = "¿Borrar el perfil de addons \"%s\"?",
+  ["Sort"] = "Ordenar",
+  ["Sort: Default"] = "Orden: predeterminado",
+  ["Sort: CPU"] = "Orden: CPU",
+  ["Sort: Memory"] = "Orden: memoria",
+  ["Inside each category: by CPU (session average) or memory, highest first."] =
+    "Dentro de cada categoría: por CPU (promedio de la sesión) o memoria, de mayor a menor.",
+  ["Enabled only"] = "Solo activados",
+  ["Hide the addons that are off for the character the list shows."] =
+    "Oculta los addons desactivados para el personaje que muestra la lista.",
+  ["Collapse all"] = "Contraer todo",
+  ["Expand all"] = "Expandir todo",
+  ["%d changed: Okay reloads the UI"] = "%d cambiados: Aceptar recarga la interfaz",
+  ["Enable only this (and what it needs)"] = "Activar solo este (y lo que necesita)",
+
+  -- Quest tracker -------------------------------------------------------------------------------------------------
+  ["Quest tracker"] = "Seguimiento de misiones",
+  ["Quests"] = "Misiones",
+  ["Blizzard's quest tracker in the TUF look, with extras. Drag its header to move it. Its text size and height are in Blizzard's Edit Mode."] =
+    "El seguimiento de misiones de Blizzard con el aspecto de TUF, con extras. Arrastra su cabecera para moverlo. Su tamaño de texto y altura están en el Modo edición de Blizzard.",
+  ["Flat look, hide button and extras. Off: Blizzard's tracker."] =
+    "Aspecto plano, botón para ocultar y extras. Desactivado: el seguimiento de Blizzard.",
+  ["0%: no background or border."] = "0%: sin fondo ni borde.",
+  ["Hide and show"] = "Ocultar y mostrar",
+  ["Hide / show the tracker"] = "Ocultar / mostrar el seguimiento",
+  ["Hide or show the quest tracker"] = "Ocultar o mostrar el seguimiento de misiones",
+  ["Right-click: hide or show the quest tracker"] = "Clic derecho: ocultar o mostrar el seguimiento de misiones",
+  ["Also: the x on its header, /tuf quests, a key (Options > Keybindings > TUF), or right-click the TUF minimap button."] =
+    "También: la x de su cabecera, /tuf quests, una tecla (Opciones > Atajos de teclado > TUF) o clic derecho en el botón de TUF del minimapa.",
+  ["Leave a button while hidden"] = "Dejar un botón mientras está oculto",
+  ["A small Quests button in its place; click shows the tracker."] =
+    "Un pequeño botón Misiones en su lugar; un clic muestra el seguimiento.",
+  ["Hide in combat"] = "Ocultar en combate",
+  ["Showing it by hand lasts until combat ends."] = "Si lo muestras a mano, dura hasta que acabe el combate.",
+  ["Hide in dungeons and raids"] = "Ocultar en mazmorras y bandas",
+  ["Hide in battlegrounds and arenas"] = "Ocultar en campos de batalla y arenas",
+  ["Showing it by hand lasts until you leave."] = "Si lo muestras a mano, dura hasta que salgas.",
+  ["Quest count"] = "Número de misiones",
+  ["Quests in your log and the most you can have. Red when the log is full."] =
+    "Misiones en tu registro y el máximo que puedes tener. Rojo cuando el registro está lleno.",
+  ["Color objectives by progress"] = "Colorear objetivos según el progreso",
+  ["Objectives under way go from orange to green."] = "Los objetivos en curso van de naranja a verde.",
+  ["Quest summary on hover"] = "Resumen de la misión al pasar por encima",
+  ["Hover a quest's title: what it asks for and what each click does."] =
+    "Sobre el título de una misión: qué pide y qué hace cada clic.",
+  ["Track menu"] = "Menú de seguimiento",
+  ["The ... on the header: track all quests, only this zone's, or none."] =
+    "Los ... de la cabecera: seguir todas las misiones, solo las de esta zona o ninguna.",
+  ["Alert when a quest is ready to turn in"] = "Avisar cuando una misión está lista para entregar",
+  ["A sound and a line of text on the screen."] = "Un sonido y una línea de texto en la pantalla.",
+  ["Ready to turn in: %s"] = "Lista para entregar: %s",
+  ["Hide the quest tracker"] = "Ocultar el seguimiento de misiones",
+  ["To show it again: the Quests button left here, /tuf quests, its key, or right-click the TUF minimap button."] =
+    "Para mostrarlo otra vez: el botón Misiones que queda aquí, /tuf quests, su tecla o clic derecho en el botón de TUF del minimapa.",
+  ["Click to show"] = "Clic para mostrar",
+  ["Track"] = "Seguir",
+  ["All quests"] = "Todas las misiones",
+  ["None"] = "Ninguna",
+  ["Only this zone's quests"] = "Solo las misiones de esta zona",
+  ["Click: quest details"] = "Clic: detalles de la misión",
+  ["Shift-click: stop tracking"] = "Mayús+clic: dejar de seguir",
+  ["Right-click: menu"] = "Clic derecho: menú",
+  ["The quest tracker module is off."] = "El módulo de seguimiento de misiones está desactivado.",
+  ["no quests of this zone in your log."] = "no hay misiones de esta zona en tu registro.",
+
+  -- Macros --------------------------------------------------------------------------------------------------------
+  ["Macros"] = "Macros",
+  ["Macros window"] = "Ventana de macros",
+  ["Blizzard's Macros window (/macro) and its icon picker in the TUF look, with extras."] =
+    "La ventana de macros de Blizzard (/macro) y su selector de iconos con el aspecto de TUF, con extras.",
+  ["Flat look for the window, its slots, tabs and buttons."] = "Aspecto plano para la ventana, sus casillas, pestañas y botones.",
+  ["Extra width"] = "Ancho extra",
+  ["Extra height"] = "Alto extra",
+  ["The extra goes to the edit box."] = "Lo extra va al cuadro de texto.",
+  ["The extra goes to the edit box. The game caps a macro at 255 letters."] =
+    "Lo extra va al cuadro de texto. El juego limita una macro a 255 letras.",
+  ["Search box"] = "Cuadro de búsqueda",
+  ["Macros whose name or text don't match fade out. Enter selects the first match."] =
+    "Las macros cuyo nombre o texto no coinciden se atenúan. Intro selecciona la primera coincidencia.",
+  ["Colors in the macro text"] = "Colores en el texto de la macro",
+  ["Commands, [conditions] and #lines. Spell and item names: green when in your spellbook or bags, orange when they exist but you don't have them, red when no such spell or item exists."] =
+    "Comandos, [condiciones] y líneas #. Nombres de hechizos y objetos: verde si están en tu libro de hechizos o bolsas, naranja si existen pero no los tienes, rojo si no existe tal hechizo u objeto.",
+  ["Duplicate, copy and move"] = "Duplicar, copiar y mover",
+  ["A More... button and a right-click menu on each macro: duplicate it, copy or move it to the other tab."] =
+    "Un botón Más... y un menú con clic derecho en cada macro: duplicarla, copiarla o moverla a la otra pestaña.",
+  ["Macro count on the tabs"] = "Número de macros en las pestañas",
+  ["\"unsaved\" while the text differs"] = "\"sin guardar\" mientras el texto difiere",
+  ["Cancel puts the saved text back. Closing the window or picking another macro saves it, as Blizzard does."] =
+    "Cancelar devuelve el texto guardado. Cerrar la ventana o elegir otra macro lo guarda, como hace Blizzard.",
+  ["Icon search"] = "Búsqueda de iconos",
+  ["A box under the icon picker: icons of your spells and items by name."] =
+    "Un cuadro bajo el selector de iconos: iconos de tus hechizos y objetos por nombre.",
+  ["%d found"] = "%d encontradas",
+  ["Macros can't change in combat."] = "Las macros no se pueden cambiar en combate.",
+  ["That macro tab is full."] = "Esa pestaña de macros está llena.",
+  ["Duplicate"] = "Duplicar",
+  ["Copy to %s"] = "Copiar a %s",
+  ["Move to %s"] = "Mover a %s",
+  ["Move \"%s\" to %s? It leaves your action bars, as a deleted macro does."] =
+    "¿Mover \"%s\" a %s? Sale de tus barras de acción, como una macro borrada.",
+  ["Move"] = "Mover",
+  ["unsaved"] = "sin guardar",
+  ["Spell or item name"] = "Nombre de hechizo u objeto",
+  ["More..."] = "Más...",
+
   -- Bank sets -------------------------------------------------------------------------------------------------------
   ["Bank sets"] = "Conjuntos del banco",
   ["Bank sets window"] = "Ventana de conjuntos del banco",
@@ -593,6 +770,7 @@ local ES = {
   ["Click to read, right-click for options"] = "Clic para leer, clic derecho para opciones",
   ["Open all"] = "Abrir todo",
   ["Gold only"] = "Solo oro",
+  ["All characters: "] = "Todos los personajes: ",
   ["Auction mail"] = "Correo de subastas",
   ["Stop"] = "Parar",
   ["bags are full."] = "las bolsas están llenas.",

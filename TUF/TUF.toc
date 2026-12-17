@@ -12,6 +12,7 @@
 Locale.lua
 Locale_es.lua
 Core.lua
+Skin.lua
 Gear.lua
 Sources.lua
 Character.lua
@@ -43,3 +44,8 @@ Npc.lua
 Merchant.lua
 Gossip.lua
 Taxi.lua
+GameMenu.lua
+Options.lua
+AddOns.lua
+Macros.lua
+Quests.lua

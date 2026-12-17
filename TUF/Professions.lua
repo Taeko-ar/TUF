@@ -160,7 +160,14 @@ local function card(i)
   ns.flat(c, "card")
   c:SetHeight(70)
   c:EnableMouse(true)
-  c:SetScript("OnMouseUp", function(self) linkProfession(self.p) end)
+  c:SetScript("OnMouseUp", function(self, button)
+    local p = self.p
+    if button ~= "RightButton" then return linkProfession(p) end
+    -- unlearn: Blizzard's own confirmation popup, as its ProfessionsBook does
+    ns.menu(self, { { text = p.name, title = true }, { text = UNLEARN or "Unlearn", func = function()
+      StaticPopup_Show("UNLEARN_SKILL", p.name, nil, p.skillLine)
+    end } }, true)
+  end)
   c:SetPoint("TOPLEFT", 12, -8 - (i - 1) * 78)
   c:SetPoint("TOPRIGHT", -12, -8 - (i - 1) * 78)
   c.icon = c:CreateTexture(nil, "ARTWORK")

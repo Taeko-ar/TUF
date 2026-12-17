@@ -386,7 +386,8 @@ p:check("lock", "Lock windows in place", "No window can be dragged (unless its o
 p:choice("strata", "Window layer", { { "MEDIUM", "Medium (under most windows)" }, { "HIGH", "High (default)" },
   { "DIALOG", "Dialog (over almost everything)" } }, "Which windows ours sit above or below.")
 p:check("clamp", "Keep windows on screen", "Windows can't be dragged past the screen edges.")
-p:check("minimap", "Minimap button", "Click: open or close this window. Drag: move it around the minimap.")
+p:check("minimap", "Minimap button", "Click: open or close this window. Right-click: " ..
+  "hide or show the quest tracker. Drag: move it around the minimap.")
 p:check("escClose", "Esc closes TUF windows", "Character, guild and flight master windows. Off: close " ..
   "them with their X or their key.")
 p:buttons({ { "Reset all positions", function() ns.resetPosition() end, "Every window back to its default spot." } })
@@ -823,6 +824,103 @@ p:header("Module")
 p:check("bagnon.skin", "Enabled", "Offer the Taeko skin to Bagnon.", { reload = true })
 p:window("bagnon", true)
 
+p = newPage("Extras", "Game menu", "The Esc menu in the TUF look. Edit at its top right hides buttons you don't use.")
+p:header("Module")
+p:check("menu.on", "Enabled", "Flat look and hidden buttons. Off: Blizzard's menu, every button shown.")
+p:buttons({
+  { "Show all hidden menu buttons", function() ns.showAllMenuButtons() end, "For all characters." },
+})
+
+p = newPage("Extras", "Options window", "Blizzard's Options window (Esc > Options) in the TUF look, with extras.")
+p:header("Module")
+p:check("options.on", "Enabled", "Flat look for the window, the page list and every row's control. The menus " ..
+  "that dropdowns open stay Blizzard's.", { reload = true })
+p:header("Extras")
+p:check("options.lastPage", "Reopen on the last page", "An addon that opens its own page still goes there.",
+  { dep = "options.on" })
+p:check("options.move", "Move and resize", "Drag the title bar; drag the bottom right corner to resize. Spot and " ..
+  "size are saved.", { dep = "options.on" })
+p:check("options.changed", "Mark settings changed from their default", "A bar left of their name, and a Changed " ..
+  "button next to the search box that lists every one of them.", { dep = "options.on" })
+p:check("options.cvar", "CVar name in tooltips", "For /console and macros. Only settings stored in a CVar have one.",
+  { dep = "options.on" })
+p:check("options.pages", "Search finds pages by name", "Also addon pages that have no searchable rows.",
+  { dep = "options.on" })
+p:check("options.esc", "Esc clears the search box", "Blizzard only takes the focus away; a second Esc closes the " ..
+  "window.", { dep = "options.on" })
+p:window("options", true)
+p:buttons({ { "Reset position", function() ns.resetPosition("options") end, "Back to the middle, at its normal size." } })
+
+p = newPage("Extras", "AddOn list", "Blizzard's AddOn list (Esc > AddOns) in the TUF look, with extras.")
+p:header("Module")
+p:check("addons.on", "Enabled", "Flat look for the window, its rows and buttons.", { reload = true })
+p:header("Extras")
+p:check("addons.profiles", "Profiles", "A Profiles button: save the enabled addons as a named set, load it back. " ..
+  "Loading changes the list like your own clicks: Okay saves it, Cancel throws it away.", { dep = "addons.on" })
+p:check("addons.count", "Count of changes", "How many addons you turned on or off since the window opened.",
+  { dep = "addons.on" })
+p:check("addons.metrics", "CPU and memory on each row", "For loaded addons. CPU is the session average, as in " ..
+  "Blizzard's tooltip.", { dep = "addons.on" })
+p:check("addons.tools", "Sort, filter and collapse bar", "Sort by CPU or memory, show enabled addons only, " ..
+  "collapse or expand every category.", { dep = "addons.on" })
+p:check("addons.only", "Right-click: Enable only this", "Every other addon off, except what this one needs.",
+  { dep = "addons.on" })
+p:check("addons.shift", "Shift-click: every character", "While the list shows this character, a shift-click on a " ..
+  "checkbox turns that addon on or off for all your characters.", { dep = "addons.on" })
+p:window("addons", true)
+
+p = newPage("Extras", "Macros", "Blizzard's Macros window (/macro) and its icon picker in the TUF look, with extras.")
+p:header("Module")
+p:check("macros.on", "Enabled", "Flat look for the window, its slots, tabs and buttons.", { reload = true })
+p:header("Size")
+p:slider("macros.width", "Extra width", 0, 400, 10, px, "The extra goes to the edit box.", { dep = "macros.on" })
+p:slider("macros.height", "Extra height", 0, 400, 10, px, "The extra goes to the edit box. The game caps a macro " ..
+  "at 255 letters.", { dep = "macros.on" })
+p:header("Extras")
+p:check("macros.search", "Search box", "Macros whose name or text don't match fade out. Enter selects the first match.",
+  { dep = "macros.on" })
+p:check("macros.highlight", "Colors in the macro text", "Commands, [conditions] and #lines. Spell and item names: " ..
+  "green when in your spellbook or bags, orange when they exist but you don't have them, red when no such spell " ..
+  "or item exists.", { dep = "macros.on" })
+p:check("macros.tools", "Duplicate, copy and move", "A More... button and a right-click menu on each macro: " ..
+  "duplicate it, copy or move it to the other tab.", { dep = "macros.on" })
+p:check("macros.counts", "Macro count on the tabs", nil, { dep = "macros.on" })
+p:check("macros.unsaved", "\"unsaved\" while the text differs", "Cancel puts the saved text back. Closing the " ..
+  "window or picking another macro saves it, as Blizzard does.", { dep = "macros.on" })
+p:check("macros.iconSearch", "Icon search", "A box under the icon picker: icons of your spells and items by name.",
+  { dep = "macros.on" })
+p:window("macros", true)
+
+p = newPage("Extras", "Quest tracker", "Blizzard's quest tracker in the TUF look, with extras. Drag its header to move " ..
+  "it. Its text size and height are in Blizzard's Edit Mode.")
+p:header("Module")
+p:check("quests.on", "Enabled", "Flat look, hide button and extras. Off: Blizzard's tracker.", { reload = true })
+p:slider("quests.alpha", "Background opacity", 0, 1, 0.01, pct, "0%: no background or border.", { dep = "quests.on" })
+p:buttons({ { "Reset position", function() ns.resetPosition("quests") end, "Back to its default spot on the screen." } })
+p:header("Hide and show")
+p:buttons({
+  { "Hide / show the tracker", function() ns.toggleQuests() end, "Also: the x on its header, /tuf quests, a key " ..
+    "(Options > Keybindings > TUF), or right-click the TUF minimap button." },
+})
+p:check("quests.handle", "Leave a button while hidden", "A small Quests button in its place; click shows the tracker.",
+  { dep = "quests.on" })
+p:check("quests.hideCombat", "Hide in combat", "Showing it by hand lasts until combat ends.", { dep = "quests.on" })
+p:check("quests.hideInstance", "Hide in dungeons and raids", "Showing it by hand lasts until you leave.",
+  { dep = "quests.on" })
+p:check("quests.hidePvP", "Hide in battlegrounds and arenas", "Showing it by hand lasts until you leave.",
+  { dep = "quests.on" })
+p:header("Extras")
+p:check("quests.count", "Quest count", "Quests in your log and the most you can have. Red when the log is full.",
+  { dep = "quests.on" })
+p:check("quests.progress", "Color objectives by progress", "Objectives under way go from orange to green.",
+  { dep = "quests.on" })
+p:check("quests.tooltip", "Quest summary on hover", "Hover a quest's title: what it asks for and what each click does.",
+  { dep = "quests.on" })
+p:check("quests.menu", "Track menu", "The ... on the header: track all quests, only this zone's, or none.",
+  { dep = "quests.on" })
+p:check("quests.done", "Alert when a quest is ready to turn in", "A sound and a line of text on the screen.",
+  { dep = "quests.on" })
+
 p = newPage("Extras", "Cooldown alarm", "Flashing text and a sound while a long profession cooldown is ready on any " ..
   "of your characters.")
 p:header("Module")
@@ -1170,10 +1268,13 @@ table.insert(ns.applyFns, function()
   end
 end)
 
-function ns.openSettings()
+-- name (optional): open on that page
+function ns.openSettings(name)
   f:Show()
   ns.placeSaved(f, "settings")
-  showPage(current or pages[1])
+  local page = current or pages[1]
+  for _, pg in ipairs(pages) do if pg.name == name then page = pg end end
+  showPage(page)
   updateNavThumb() -- the list's height is known only once shown
 end
 
@@ -1184,7 +1285,7 @@ end)
 open:SetPoint("BOTTOMRIGHT", -10, 8)
 table.insert(ns.applyFns, function() open:SetShown(ns.opt("optionsButton")) end)
 
--- Minimap button (option "minimap"): click opens or closes this window; drag moves it around the minimap edge
+-- Minimap button (option "minimap"): click opens or closes this window, right-click the quest tracker; drag moves it around the minimap edge
 -- (angle in degrees saved in ns.db.minimapAngle).
 local mini = CreateFrame("Button", "TUFMinimapButton", Minimap)
 mini:SetSize(31, 31)
@@ -1208,7 +1309,15 @@ local function placeMini()
 end
 
 mini:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-mini:SetScript("OnClick", function() if f:IsShown() then f:Hide() else ns.openSettings() end end)
+mini:SetScript("OnClick", function(_, button)
+  if button == "RightButton" and ns.opt("quests.on") then
+    ns.toggleQuests()
+  elseif f:IsShown() then
+    f:Hide()
+  else
+    ns.openSettings()
+  end
+end)
 mini:RegisterForDrag("LeftButton")
 mini:SetScript("OnDragStart", function(self)
   self:SetScript("OnUpdate", function()
@@ -1224,6 +1333,9 @@ mini:SetScript("OnEnter", function(self)
   GameTooltip:SetOwner(self, "ANCHOR_LEFT")
   GameTooltip:SetText(L["TUF"], 1, 1, 1)
   GameTooltip:AddLine(L["Click: settings"], ns.color("accent"))
+  if ns.opt("quests.on") then
+    GameTooltip:AddLine(L["Right-click: hide or show the quest tracker"], ns.color("accent"))
+  end
   GameTooltip:AddLine(L["Drag: move"], ns.color("accent"))
   GameTooltip:Show()
 end)
